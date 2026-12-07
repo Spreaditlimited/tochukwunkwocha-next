@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChartNoAxesCombined, CircleCheck, FileText, Search, Sparkles } from "lucide-react"
+import { ArrowLeft, ArrowRight, ChartNoAxesCombined, CircleCheck, FileText, Search, Sparkles } from "lucide-react"
 
 import { JsonLd } from "@/components/JsonLd"
 import { absoluteUrl, buildMetadata, breadcrumbJsonLd } from "@/lib/site-seo"
@@ -16,13 +16,13 @@ type SiteResult = {
   site: string
   domain: string
   stage: string
+  timeline?: string
   note: string
   tint: string
   dot: string
   bar: string
   clicks: Metric
   impressions: Metric
-  position: string
 }
 
 const results: SiteResult[] = [
@@ -32,7 +32,6 @@ const results: SiteResult[] = [
     tint: "from-indigo-500/20 via-violet-500/10 to-transparent", dot: "bg-indigo-500", bar: "bg-indigo-500",
     clicks: { label: "Clicks", current: "1.12K", previous: "945", currentValue: 1120, previousValue: 945 },
     impressions: { label: "Impressions", current: "46.2K", previous: "34.9K", currentValue: 46200, previousValue: 34900 },
-    position: "Average position: 7.1 vs 5.7"
   },
   {
     site: "Tochukwu Tech", domain: "tochukwunkwocha.com", stage: "Growing education platform",
@@ -40,47 +39,46 @@ const results: SiteResult[] = [
     tint: "from-sky-500/20 via-cyan-500/10 to-transparent", dot: "bg-sky-500", bar: "bg-sky-500",
     clicks: { label: "Clicks", current: "25", previous: "19", currentValue: 25, previousValue: 19 },
     impressions: { label: "Impressions", current: "2.02K", previous: "1.48K", currentValue: 2020, previousValue: 1480 },
-    position: "Average position: 10.8 vs 8.6"
   },
   {
     site: "Effikos", domain: "effikos.com", stage: "Recent content rebuild",
+    timeline: "Content rebuild resumed: within the three months before 7 December 2026",
     note: "I returned to its content recently. Impressions rose while clicks were essentially flat in this window.",
     tint: "from-emerald-500/20 via-teal-500/10 to-transparent", dot: "bg-emerald-500", bar: "bg-emerald-500",
     clicks: { label: "Clicks", current: "42", previous: "44", currentValue: 42, previousValue: 44 },
     impressions: { label: "Impressions", current: "13.1K", previous: "8.03K", currentValue: 13100, previousValue: 8030 },
-    position: "Average position: 27 vs 35"
   },
   {
     site: "FAYA UK", domain: "myfaya.co.uk", stage: "New market site",
+    timeline: "Content work began: within the two months before 7 December 2026",
     note: "Early data from a small base; product and buying-guide visibility is still developing.",
     tint: "from-orange-500/20 via-rose-500/10 to-transparent", dot: "bg-orange-500", bar: "bg-orange-500",
     clicks: { label: "Clicks", current: "5", previous: "1", currentValue: 5, previousValue: 1 },
     impressions: { label: "Impressions", current: "438", previous: "66", currentValue: 438, previousValue: 66 },
-    position: "Average position: 11.7 vs 13.3"
   },
   {
     site: "FAYA Nigeria", domain: "myfaya.ng", stage: "New market site",
+    timeline: "Content work began: within the two months before 7 December 2026",
     note: "Early data from a very small base; the first click appeared in this comparison window.",
     tint: "from-amber-500/20 via-orange-500/10 to-transparent", dot: "bg-amber-500", bar: "bg-amber-500",
     clicks: { label: "Clicks", current: "1", previous: "0", currentValue: 1, previousValue: 0 },
     impressions: { label: "Impressions", current: "440", previous: "11", currentValue: 440, previousValue: 11 },
-    position: "Average position: 20.8 vs 11.8"
   },
   {
     site: "SMA Hope", domain: "smahope.org", stage: "Recent content work",
+    timeline: "Content work began: within the two months before 7 December 2026",
     note: "Education and support content is recent; these are early search signals, not a long-term trend.",
     tint: "from-rose-500/20 via-pink-500/10 to-transparent", dot: "bg-rose-500", bar: "bg-rose-500",
     clicks: { label: "Clicks", current: "12", previous: "2", currentValue: 12, previousValue: 2 },
     impressions: { label: "Impressions", current: "1.64K", previous: "25", currentValue: 1640, previousValue: 25 },
-    position: "Average position: 12.6 vs 12.9"
   },
   {
     site: "UnsaidBox", domain: "unsaidbox.com", stage: "Early product site",
-    note: "Clicks and average position improved, although total impressions fell. I show both sides of that result.",
+    timeline: "First article published: 7 October 2026, 00:40 BST (6 October UTC)",
+    note: "Content publishing began in October 2026. Clicks rose while total impressions fell.",
     tint: "from-fuchsia-500/20 via-purple-500/10 to-transparent", dot: "bg-fuchsia-500", bar: "bg-fuchsia-500",
     clicks: { label: "Clicks", current: "18", previous: "5", currentValue: 18, previousValue: 5 },
     impressions: { label: "Impressions", current: "262", previous: "710", currentValue: 262, previousValue: 710 },
-    position: "Average position: 13 vs 40.8"
   }
 ]
 
@@ -129,6 +127,7 @@ const caseStudies = [
     work: "For SMA Hope, my recent content work focuses on clear educational and support journeys. For UnsaidBox, I wrote product and privacy explanations around the actual consent and follow-up behavior of the platform.",
     proof: [
       { label: "SMA Hope", href: "https://smahope.org" },
+      { label: "First published article", href: "https://unsaidbox.com/blog/how-to-create-an-anonymous-feedback-form" },
       { label: "UnsaidBox privacy and safety", href: "https://unsaidbox.com/safety" }
     ]
   }
@@ -176,13 +175,13 @@ export default function ContentPortfolioPage() {
 
     <section id="work" className="scroll-mt-24 bg-background py-20 lg:py-28"><div className="site-container">
       <div className="max-w-3xl"><p className="eyebrow">Published work</p><h2 className="mt-4 font-heading text-4xl font-bold tracking-tight sm:text-5xl">The problem, the editorial decision and the live example.</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">These are different content jobs. Each example is linked to a published page or product journey so you can assess the work directly.</p></div>
-      <div className="mt-12 grid gap-6 lg:grid-cols-2">{caseStudies.map((study)=><article key={study.number} className="flex flex-col rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-9"><p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary"><span className="font-mono text-muted-foreground">{study.number}</span>{study.label}</p><h3 className="mt-5 font-heading text-2xl font-bold tracking-tight sm:text-3xl">{study.title}</h3><p className="mt-5 text-sm leading-relaxed text-muted-foreground"><strong className="text-foreground">The reader problem. </strong>{study.challenge}</p><p className="mt-4 text-sm leading-relaxed text-muted-foreground"><strong className="text-foreground">My work. </strong>{study.work}</p><div className="mt-auto flex flex-wrap gap-x-5 gap-y-3 border-t border-border pt-6 mt-7">{study.proof.map((item)=><a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" className="brand-focus inline-flex items-center gap-1.5 text-sm font-bold text-primary underline decoration-primary/30 underline-offset-4 hover:text-foreground">{item.label}<ArrowUpRight className="h-4 w-4" /></a>)}</div></article>)}</div>
+      <div className="mt-12 grid gap-6 lg:grid-cols-2">{caseStudies.map((study)=><article key={study.number} className="flex flex-col rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-9"><p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary"><span className="font-mono text-muted-foreground">{study.number}</span>{study.label}</p><h3 className="mt-5 font-heading text-2xl font-bold tracking-tight sm:text-3xl">{study.title}</h3><p className="mt-5 text-sm leading-relaxed text-muted-foreground"><strong className="text-foreground">The reader problem. </strong>{study.challenge}</p><p className="mt-4 text-sm leading-relaxed text-muted-foreground"><strong className="text-foreground">My work. </strong>{study.work}</p><div className="mt-auto flex flex-wrap gap-x-5 gap-y-3 border-t border-border pt-6">{study.proof.map((item) => { const href = item.href.startsWith("https://www.tochukwunkwocha.com/") ? item.href.replace("https://www.tochukwunkwocha.com", "") : item.href; return <Link key={item.href} href={href} className="brand-focus inline-flex items-center gap-1.5 text-sm font-bold text-primary underline decoration-primary/30 underline-offset-4 hover:text-foreground">{item.label}<ArrowRight className="h-4 w-4" /></Link> })}</div></article>)}</div>
     </div></section>
 
     <section id="results" className="scroll-mt-24 bg-[#f5f7fb] py-20 dark:bg-[#0c1426] lg:py-28"><div className="site-container">
-      <div className="max-w-4xl"><p className="eyebrow">Google Search Console · Web search</p><h2 className="mt-4 font-heading text-4xl font-bold tracking-tight sm:text-5xl">What the last 28 days actually show.</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">8 November–5 December 2026 compared with 11 October–7 November 2026, read from the verified domain properties on 7 December 2026. These are site-level observations, not a claim that one article caused the change. New sites have small baselines; position and click-through can move in different directions.</p></div>
-      <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{results.map((site)=><article key={site.domain} className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-7"><div className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-br ${site.tint}`} aria-hidden="true" /><div className="relative"><div className="flex items-start justify-between gap-3"><div><p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground"><span className={`h-2 w-2 rounded-full ${site.dot}`} />{site.stage}</p><h3 className="mt-3 font-heading text-2xl font-bold">{site.site}</h3><p className="mt-1 text-sm text-muted-foreground">{site.domain}</p></div><ChartNoAxesCombined className="mt-1 h-5 w-5 text-muted-foreground" aria-hidden="true" /></div><div className="mt-7 space-y-7"><MetricBars metric={site.clicks} bar={site.bar} /><MetricBars metric={site.impressions} bar={site.bar} /></div><div className="mt-7 border-t border-border pt-5"><p className="text-xs font-semibold text-foreground">{site.position}</p><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{site.note}</p></div></div></article>)}</div>
-      <p className="mt-7 max-w-4xl text-xs leading-relaxed text-muted-foreground">Figures are rounded as displayed by Search Console. “Previous” refers to the immediately preceding 28 days. A lower average-position number is better, but the average can change when the mix of queries changes.</p>
+      <div className="max-w-4xl"><p className="eyebrow">Google Search Console · Web search</p><h2 className="mt-4 font-heading text-4xl font-bold tracking-tight sm:text-5xl">What the last 28 days actually show.</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">8 November–5 December 2026 compared with 11 October–7 November 2026, read from the verified domain properties on 7 December 2026. These are site-level observations, not a claim that one article caused the change. The work timelines shown below are approximate, based on when I began or resumed content work; they are not site launch dates. New sites have small baselines, so changes in a few clicks need careful interpretation.</p></div>
+      <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{results.map((site)=><article key={site.domain} className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-7"><div className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-br ${site.tint}`} aria-hidden="true" /><div className="relative"><div className="flex items-start justify-between gap-3"><div><p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground"><span className={`h-2 w-2 rounded-full ${site.dot}`} />{site.stage}</p><h3 className="mt-3 font-heading text-2xl font-bold">{site.site}</h3><p className="mt-1 text-sm text-muted-foreground">{site.domain}</p>{site.timeline && <p className="mt-3 max-w-xs rounded-lg border border-border/80 bg-background/70 px-3 py-2 text-xs font-medium leading-relaxed text-foreground">{site.timeline}</p>}</div><ChartNoAxesCombined className="mt-1 h-5 w-5 text-muted-foreground" aria-hidden="true" /></div><div className="mt-7 space-y-7"><MetricBars metric={site.clicks} bar={site.bar} /><MetricBars metric={site.impressions} bar={site.bar} /></div><div className="mt-7 border-t border-border pt-5"><p className="text-xs leading-relaxed text-muted-foreground">{site.note}</p></div></div></article>)}</div>
+      <p className="mt-7 max-w-4xl text-xs leading-relaxed text-muted-foreground">Figures are rounded as displayed by Search Console. “Previous” refers to the immediately preceding 28 days.</p>
     </div></section>
 
     <section className="bg-background py-20 lg:py-24"><div className="site-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-20"><div><p className="eyebrow">How I use AI</p><h2 className="mt-4 font-heading text-3xl font-bold tracking-tight sm:text-4xl">Speed, with an editorial standard.</h2><p className="mt-5 text-base leading-relaxed text-muted-foreground">AI helps me explore angles, structure research, prototype content and visuals, and check technical implementation. The published point of view, factual claims, audience fit and final quality stay under my review. I compare the result against search and product evidence instead of treating generated copy as finished work.</p></div><div className="rounded-3xl border border-border bg-card p-8 shadow-sm"><div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Sparkles className="h-6 w-6" /></div><h3 className="mt-5 font-heading text-2xl font-bold">The improvement loop</h3><ol className="mt-5 space-y-4 text-sm leading-relaxed text-muted-foreground"><li><strong className="text-foreground">1. Research:</strong> find the audience question and where the existing site does not answer it.</li><li><strong className="text-foreground">2. Assign intent:</strong> give each page one clear job and connect related pages without duplicated targets.</li><li><strong className="text-foreground">3. Publish carefully:</strong> verify the claim, page structure, links, images and next step.</li><li><strong className="text-foreground">4. Measure:</strong> compare queries, pages, clicks, impressions and indexing; improve what the evidence supports.</li></ol></div></div></section>

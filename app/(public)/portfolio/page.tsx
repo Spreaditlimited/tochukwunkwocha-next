@@ -127,12 +127,12 @@ export default function PortfolioPage() {
             <p className="mt-8 max-w-3xl text-lg leading-relaxed text-slate-300 sm:text-xl">
               I have built platforms for sourcing, retail, learning, student decisions and honest feedback from the ground up. My work connects product design and engineering with clear content, search visibility and measurable user journeys.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a href="#projects" className="btn-inverse inline-flex items-center gap-2 px-5 py-3">Explore the platforms <ArrowDown className="h-4 w-4" /></a>
-              <Link href="/portfolio/content" className="btn-inverse-secondary inline-flex items-center gap-2 px-5 py-3">Content & search portfolio <ArrowUpRight className="h-4 w-4" /></Link>
+            <div className="mt-10 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+              <a href="#projects" aria-label="Explore the platforms" className="btn-inverse inline-flex items-center justify-center gap-2 px-3 py-3 text-sm sm:px-5 sm:text-base"><span className="sm:hidden">Projects</span><span className="hidden sm:inline">Explore the platforms</span><ArrowDown className="h-4 w-4 shrink-0" /></a>
+              <Link href="/portfolio/content" aria-label="Content and search portfolio" className="btn-inverse-secondary inline-flex items-center justify-center gap-2 px-3 py-3 text-sm sm:px-5 sm:text-base"><span className="sm:hidden">Content</span><span className="hidden sm:inline">Content &amp; search portfolio</span><ArrowUpRight className="h-4 w-4 shrink-0" /></Link>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-72 lg:max-w-none">
+          <div className="relative hidden w-full lg:block">
             <div className="absolute -inset-3 rounded-[2rem] border border-white/15" />
             <Image src="/brand/tochukwu-portrait.webp" alt="Tochukwu Nkwocha" width={620} height={760} priority className="relative aspect-[4/5] w-full rounded-[1.5rem] object-cover" />
           </div>
