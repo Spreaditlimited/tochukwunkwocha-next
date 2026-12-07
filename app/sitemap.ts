@@ -12,6 +12,8 @@ export const dynamic = "force-dynamic"
 const staticRoutes = [
   "/",
   "/about",
+  "/portfolio",
+  "/portfolio/content",
   "/courses",
   "/blog",
   "/build",

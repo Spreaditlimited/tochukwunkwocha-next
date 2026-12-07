@@ -122,6 +122,16 @@ export function Footer() {
               <h4 className="font-heading text-sm font-bold text-white">Legal & Connect</h4>
               <ul className="mt-6 space-y-4">
                 <li>
+                  <Link href="/portfolio" className="text-sm text-slate-400 no-underline transition-colors hover:text-white">
+                    Tochukwu&apos;s Portfolio
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/portfolio/content" className="text-sm text-slate-400 no-underline transition-colors hover:text-white">
+                    Content &amp; Search Portfolio
+                  </Link>
+                </li>
+                <li>
                   <Link href="/about" className="text-sm text-slate-400 no-underline transition-colors hover:text-white">
                     About Us
                   </Link>
