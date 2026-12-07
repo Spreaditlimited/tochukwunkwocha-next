@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChartNoAxesCombined, CircleCheck, FileText, Search, Sparkles } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChartNoAxesCombined, CircleCheck, FileText, Search, Sparkles } from "lucide-react"
 
 import { JsonLd } from "@/components/JsonLd"
 import { absoluteUrl, buildMetadata, breadcrumbJsonLd } from "@/lib/site-seo"
